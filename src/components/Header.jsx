@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import imgBlock from "../assets/img/block.svg";
 
@@ -9,11 +9,31 @@ import imgBlock from "../assets/img/block.svg";
  */
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const headerRef = useRef(null);
   const closeMenu = () => setIsOpen(false);
+
+  /**
+   * Cierra el menú al pulsar en cualquier parte de la pantalla fuera del encabezado
+   */
+  useEffect(() => {
+    // solo escucha los clics mientras el menú está abierto
+    if (!isOpen) return;
+
+    const handlePointerDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+
+    // elimina el evento al cerrarse el menú
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [isOpen]);
 
   return (
     <div className="header-container">
-      <header>
+      <header ref={headerRef}>
         <button
           className="menu-toggle"
           onClick={() => setIsOpen(!isOpen)}
