@@ -94,14 +94,16 @@ function AboutMe() {
               <span>GitHub</span>
               <span>Draw.io</span>
               <span>Figma</span>
+              <span>Claude Code</span>
+              <span>GitHub Copilot</span>
             </div>
           </section>
 
           <section className="trainer-section">
             <h2>PRÓXIMO OBJETIVO</h2>
             <p>
-              Conseguir una oportunidad como desarrollador Junior para seguir
-              creciendo y participar en proyectos profesionales.
+              Conseguir una oportunidad como desarrollador para seguir creciendo
+              y participar en proyectos profesionales.
             </p>
           </section>
 
