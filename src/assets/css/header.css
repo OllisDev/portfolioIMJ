@@ -111,6 +111,35 @@ nav li {
     display: none;
 }
 
+@media (max-width: 900px) and (min-width: 601px) {
+    .header-container {
+        margin-top: 3rem;
+        padding: 0 1rem;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem 1.5rem;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .img-block {
+        width: 40px;
+        height: 40px;
+    }
+
+    nav li::before {
+        left: 8px;
+        top: -30px;
+        width: 24px;
+        height: 24px;
+    }
+}
+
 @media (max-width: 600px) {
     .header-container {
         justify-content: flex-start;
@@ -118,8 +147,10 @@ nav li {
         padding: 0 1.5rem;
     }
 
+    /* el menú desplegable debe quedar por encima de la caja de diálogo */
     header {
         position: relative;
+        z-index: 100;
     }
 
     .menu-toggle {
@@ -179,5 +210,25 @@ nav li {
 
     nav li:hover::before {
         opacity: 0;
+    }
+}
+
+/* pantallas bajas: móvil en horizontal */
+@media (max-height: 500px) and (min-width: 601px) {
+    .header-container {
+        margin-top: 1rem;
+    }
+
+    .img-block {
+        width: 32px;
+        height: 32px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    nav li::before {
+        display: none;
     }
 }

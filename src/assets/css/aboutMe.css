@@ -1,5 +1,5 @@
 .trainer-page {
-    min-height: 100vh;
+    min-height: calc(100vh - 120px);
     padding: 50px 20px;
     background: #000000;
     color: #ffffff;
@@ -54,6 +54,7 @@
 }
 
 .trainer-header h1 {
+    overflow-wrap: anywhere;
     margin: 0;
     color: #000000;
     font-size: 18px;
@@ -125,6 +126,7 @@
 
 .trainer-actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 14px;
     margin-top: 26px;
@@ -148,6 +150,16 @@
 .trainer-button:active {
     background: #000000;
     transform: translate(2px, 2px);
+}
+
+@media (max-width: 900px) and (min-width: 601px) {
+    .trainer-page {
+        padding: 36px 20px;
+    }
+
+    .trainer-card {
+        padding: 22px;
+    }
 }
 
 @media (max-width: 600px) {

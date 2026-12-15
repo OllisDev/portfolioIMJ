@@ -1,9 +1,8 @@
 .determination-container {
-    position: fixed;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    margin-top: 230px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin: clamp(24px, 6vh, 60px) auto auto;
     z-index: 90;
 }
 
@@ -35,10 +34,7 @@
 
 @media (max-width: 600px) {
     .determination-container {
-        top: auto;
-        bottom: clamp(10rem, 24vh, 12rem);
-        margin-top: 0;
-        transform: translateX(-50%);
+        margin-top: 28px;
     }
 
     .determination-gif {
@@ -54,5 +50,16 @@
 
     .button-determination {
         transition: none;
+    }
+}
+
+@media (max-height: 500px) {
+    .determination-container {
+        margin-top: 16px;
+    }
+
+    .determination-gif {
+        width: 44px;
+        height: 44px;
     }
 }

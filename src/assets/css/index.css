@@ -14,30 +14,52 @@ body,
     margin: 0;
 }
 
+html,
+body {
+    overflow-x: hidden;
+}
+
 body {
     background-color: black;
     font-family: 'Press Start 2P';
 }
 
+img,
+video {
+    max-width: 100%;
+}
+
+/* la caja de diálogo y el botón de determinación quedan centrados
+   entre el encabezado y el pie gracias a sus márgenes automáticos */
 .home-page {
     position: relative;
     display: flex;
     flex-direction: column;
-    height: 100dvh;
-    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.home-page .footer-container {
+    margin-top: 0;
 }
 
 @media (max-width: 600px) {
-    .home-page {
-        height: 100svh;
-        overflow: hidden;
-    }
-
-    .footer-container {
+    .home-page .footer-container {
         padding: 1rem;
     }
 
-    .site-footer {
+    .home-page .site-footer {
+        padding-top: 1rem;
+        gap: 1rem;
+    }
+}
+
+@media (max-height: 500px) {
+    .home-page .footer-container {
+        padding: 1.5rem 1rem 1rem;
+    }
+
+    .home-page .site-footer {
         padding-top: 1rem;
         gap: 1rem;
     }

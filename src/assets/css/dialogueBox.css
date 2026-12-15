@@ -4,17 +4,15 @@
     padding: 20px;
     max-width: 800px;
     width: 90%;
-    margin: 0 auto;
-    position: fixed;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    margin: auto auto 0;
+    position: relative;
     box-shadow:
         0 0 0 4px black,
         0 0 0 8px white;
     font-family: 'Courier New', monospace;
     color: white;
     z-index: 10;
+    overflow-wrap: anywhere;
 }
 
 .dialogue-content {
@@ -102,15 +100,13 @@
 @media (max-width: 600px) {
     .dialogue-box {
         box-sizing: border-box;
-        width: calc(100% - 1rem);
+        width: calc(100% - 1.5rem);
         max-width: none;
-        max-height: calc(100svh - 10rem);
         padding: 10px;
         border-width: 3px;
         box-shadow:
             0 0 0 2px black,
             0 0 0 5px white;
-        overflow-y: auto;
     }
 
     .dialogue-content {
@@ -157,5 +153,31 @@
 
     .mobile-text {
         display: inline;
+    }
+}
+
+/* pantallas bajas (móvil en horizontal, portátiles pequeños) */
+@media (max-height: 500px) {
+    .dialogue-box {
+        padding: 10px;
+    }
+
+    .dialogue-content {
+        padding: 6px;
+    }
+
+    .character-name {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .dialogue-text {
+        font-size: 13px;
+        line-height: 1.5;
+        min-height: 0;
+    }
+
+    .dialogue-options {
+        margin-top: 10px;
     }
 }

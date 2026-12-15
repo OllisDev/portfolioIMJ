@@ -81,7 +81,9 @@
     text-decoration: none;
     text-align: center;
     line-height: 1.6;
-    word-break: break-word;
+    max-width: 100%;
+    padding: 0 18px;
+    overflow-wrap: anywhere;
 }
 
 .contact-link:hover {
@@ -143,6 +145,31 @@
 
 .contact-card:hover .contact-link {
     color: #7df9ff;
+}
+
+@media (max-width: 900px) and (min-width: 601px) {
+    .contact-page {
+        padding: 32px 20px;
+    }
+
+    .contact-panel {
+        width: 100%;
+        max-width: 640px;
+        padding: 30px 20px;
+    }
+
+    .contact-text {
+        font-size: 9px;
+    }
+
+    .contact-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .contact-card {
+        min-height: 140px;
+    }
 }
 
 @media (max-width: 600px) {
@@ -213,5 +240,12 @@
     .contact-icon-wrap:hover {
         transform: none;
         filter: none;
+    }
+}
+
+@media (max-height: 500px) {
+    .contact-page {
+        min-height: 0;
+        padding: 24px 16px;
     }
 }

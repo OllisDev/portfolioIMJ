@@ -1,16 +1,16 @@
 .projects-page {
     width: 100%;
-    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow-x: hidden;
 }
 
 .pipe-container {
     box-sizing: border-box;
     width: 100%;
-    flex: 1 1 auto;
-    min-height: 0;
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
     padding: 20px 20px 0;
@@ -18,7 +18,7 @@
 
 .warp-title {
     width: min(760px, 100%);
-    margin: 100px auto 20px;
+    margin: clamp(24px, 9vh, 100px) auto 20px;
     text-align: center;
 }
 
@@ -52,18 +52,18 @@
 
 .projects-indication {
     color: aqua;
-    margin: 55px auto 0;
+    margin: clamp(20px, 5vh, 55px) auto 0;
     font-size: 11px;
     line-height: 2;
 }
 
+/* las tuberías salen desde el borde inferior de la página */
 .warp-pipe {
-    flex: 1 1 auto;
-    min-height: 0;
+    flex: 1 0 auto;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    gap: 100px;
+    gap: clamp(24px, 8vw, 100px);
     width: 100%;
     margin-top: 0;
     padding-bottom: 0;
@@ -74,6 +74,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
+    min-width: 0;
     margin: 0;
     cursor: pointer;
 }
@@ -97,6 +98,7 @@
     max-width: 250px;
     line-height: 1.6;
     text-shadow: 2px 2px 0px #000;
+    overflow-wrap: anywhere;
     opacity: 0;
     transform: translateY(10px);
     transition: opacity 0.3s ease, transform 0.3s ease;
@@ -116,36 +118,45 @@
 
 .pipe img {
     display: block;
-    width: 150px;
-    height: auto;
+    width: auto;
+    height: clamp(200px, 45vh, 403px);
+    max-width: 100%;
     margin-bottom: 0;
     filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 0.8));
     image-rendering: pixelated;
 }
 
-@media (max-width: 600px) {
+/* dispositivos táctiles: no hay hover, el nombre del proyecto siempre visible */
+@media (hover: none) {
+    .pipe h2 {
+        opacity: 1;
+        transform: none;
+    }
+}
 
-    .projects-page {
-        width: 100%;
-        height: 100dvh;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
+@media (max-width: 900px) and (min-width: 601px) {
+    .projects-eyebrow {
+        font-size: 10px;
     }
 
+    .projects-description,
+    .projects-indication {
+        font-size: 10px;
+    }
+
+    .pipe h2 {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 600px) {
     .pipe-container {
-        box-sizing: border-box;
-        flex: 1 1 auto;
-        min-height: 0;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        padding: 20px 20px 0;
+        padding: 20px 12px 0;
     }
 
     .warp-title {
         flex: 0 0 auto;
-        margin: 40px auto 20px;
+        margin: 32px auto 20px;
     }
 
     .projects-eyebrow {
@@ -154,7 +165,7 @@
     }
 
     .warp-title h1 {
-        font-size: clamp(18px, 6vw, 24px);
+        font-size: clamp(16px, 6vw, 24px);
     }
 
     .projects-description {
@@ -164,39 +175,28 @@
     }
 
     .projects-indication {
-        margin: 75px auto 0;
-        font-size: 10px;
+        margin: clamp(24px, 6vh, 60px) auto 0;
+        font-size: 9px;
         line-height: 2;
     }
 
     .warp-pipe {
-        flex: 1 1 auto;
-        min-height: 0;
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        gap: 100px;
-        margin-top: 0;
-        padding-bottom: 0px;
+        gap: clamp(16px, 8vw, 48px);
+        padding-top: 16px;
     }
 
     .pipe {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-end;
-        margin: 0;
-        cursor: pointer;
+        flex: 0 1 auto;
     }
 
     .pipe h2 {
         order: 1;
         width: 100%;
+        max-width: 140px;
         min-height: 2.5em;
-        margin: 0 0 0.4rem;
+        margin: 0 auto 0.4rem;
         font-size: 7px;
         line-height: 1.4;
-        text-align: center;
         opacity: 1;
         transform: none;
     }
@@ -206,12 +206,45 @@
         display: flex;
         justify-content: center;
         width: 100%;
-        min-height: 0;
     }
 
     .pipe img {
-        width: auto;
         height: clamp(180px, 42vh, 330px);
-        max-width: 100%;
+    }
+}
+
+/* pantallas bajas: móvil en horizontal */
+@media (max-height: 500px) {
+    .warp-title {
+        margin: 16px auto 12px;
+    }
+
+    .projects-eyebrow {
+        margin-bottom: 8px;
+        font-size: 8px;
+    }
+
+    .warp-title h1 {
+        font-size: 18px;
+    }
+
+    .projects-description {
+        margin-top: 8px;
+        font-size: 8px;
+        line-height: 1.6;
+    }
+
+    .projects-indication {
+        margin-top: 12px;
+        font-size: 8px;
+    }
+
+    .pipe h2 {
+        margin: 8px 0 6px;
+        font-size: 8px;
+    }
+
+    .pipe img {
+        height: 180px;
     }
 }
