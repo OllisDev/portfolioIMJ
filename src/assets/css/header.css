@@ -1,4 +1,8 @@
+/* el bloque y el texto forman un único enlace */
 nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     color: white;
     font-size: 12px;
     position: relative;
@@ -79,7 +83,6 @@ nav ul {
 nav li {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
     position: relative
 }
 

@@ -48,29 +48,29 @@ function Header() {
         <nav>
           <ul className={isOpen ? "is-open" : ""}>
             <li>
-              <img src={imgBlock} alt="" className="img-block"></img>
               <Link to="/" onClick={closeMenu}>
+                <img src={imgBlock} alt="" className="img-block"></img>
                 Inicio
               </Link>
             </li>
 
             <li>
-              <img src={imgBlock} alt="" className="img-block"></img>
               <Link to="/proyectos" onClick={closeMenu}>
+                <img src={imgBlock} alt="" className="img-block"></img>
                 Proyectos
               </Link>
             </li>
 
             <li>
-              <img src={imgBlock} alt="" className="img-block"></img>
               <Link to="/sobre-mi" onClick={closeMenu}>
+                <img src={imgBlock} alt="" className="img-block"></img>
                 Sobre mí
               </Link>
             </li>
 
             <li>
-              <img src={imgBlock} alt="" className="img-block"></img>
               <Link to="/contacto" onClick={closeMenu}>
+                <img src={imgBlock} alt="" className="img-block"></img>
                 Contacto
               </Link>
             </li>
